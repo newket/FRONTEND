@@ -65,10 +65,10 @@ class NotificationRequestRepository {
     }
   }
 
-  // 티켓 삭제
+  // 티켓 알림 해제
   Future<void> deleteTicketNotification(BuildContext context, int ticketId) async {
     var dio = await authDio(context);
-    return await dio.delete("/api/v1/notification-requests/tickets/$ticketId");
+    await dio.delete("/api/v1/notification-requests/tickets/$ticketId");
   }
 
   // 아티스트 알림 불러오기
